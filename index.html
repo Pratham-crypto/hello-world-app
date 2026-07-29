@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><script src="Hello%20World!_files/sentryjs-api-injected.js" id="sentryjs-api-injected"></script><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rainbow {
+            0% { color: #667eea; }
+            25% { color: #764ba2; }
+            50% { color: #f093fb; }
+            75% { color: #ff6b6b; }
+            100% { color: #667eea; }
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: rainbow 4s ease infinite;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: -1px;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f0ff 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #764ba2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Counter */
+        .counter-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #333;
+            margin: 0.5rem 0 1rem;
+            transition: transform 0.15s ease, color 0.3s ease;
+        }
+
+        .counter-display.bump {
+            animation: pulse 0.2s ease;
+        }
+
+        .counter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .btn-increment {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-increment:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-increment:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .btn-decrement {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-decrement:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-decrement:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        /* Echo form */
+        .echo-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .echo-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .echo-output {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            min-height: 50px;
+            border-radius: 12px;
+            background: white;
+            border: 2px dashed rgba(102, 126, 234, 0.2);
+            color: #333;
+            font-size: 1.1rem;
+            word-wrap: break-word;
+            transition: all 0.3s ease;
+        }
+
+        .echo-output.has-text {
+            border-style: solid;
+            border-color: rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #fff, #f8f9ff);
+        }
+
+        .echo-placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello World!</h1>
+
+        <!-- Counter Section -->
+        <div class="section">
+            <div class="section-title">Counter</div>
+            <div class="counter-display bump" id="counter" style="color: rgb(102, 126, 234);">1</div>
+            <div class="counter-buttons">
+                <button class="btn btn-decrement" onclick="decrement()" aria-label="Decrement counter">−</button>
+                <button class="btn btn-increment" onclick="increment()" aria-label="Increment counter">+</button>
+            </div>
+        </div>
+
+        <!-- Echo Section -->
+        <div class="section">
+            <div class="section-title">Echo</div>
+            <input type="text" class="echo-input" id="echoInput" placeholder="Type something..." oninput="updateEcho()" aria-label="Text echo input">
+            <div class="echo-output" id="echoOutput"><span class="echo-placeholder">Your text will appear here...</span></div>
+        </div>
+
+        <div class="footer">Built with ✨ and HTML</div>
+    </div>
+
+    <script>
+        let count = 0;
+        const counterEl = document.getElementById('counter');
+        const echoInput = document.getElementById('echoInput');
+        const echoOutput = document.getElementById('echoOutput');
+
+        function updateCounter() {
+            counterEl.textContent = count;
+            counterEl.classList.remove('bump');
+            void counterEl.offsetWidth; // trigger reflow
+            counterEl.classList.add('bump');
+
+            // Color based on value
+            if (count > 0) counterEl.style.color = '#667eea';
+            else if (count < 0) counterEl.style.color = '#ff6b6b';
+            else counterEl.style.color = '#333';
+        }
+
+        function increment() {
+            count++;
+            updateCounter();
+        }
+
+        function decrement() {
+            count--;
+            updateCounter();
+        }
+
+        function updateEcho() {
+            const text = echoInput.value;
+            if (text.trim()) {
+                echoOutput.textContent = text;
+                echoOutput.classList.add('has-text');
+            } else {
+                echoOutput.innerHTML = '<span class="echo-placeholder">Your text will appear here...</span>';
+                echoOutput.classList.remove('has-text');
+            }
+        }
+    </script>
+
+
+</body></html>
